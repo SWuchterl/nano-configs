@@ -8,17 +8,66 @@ keep HLT_DST_PFScouting_JetHT
 keep HLT_DST_PFScouting_SingleMuon
 keep HLT_DST_*
 
-keep L1_HTT280er
-keep L1_SingleJet180
+# L1 seeds of all DST scouting paths (HLT menu of RunIII2024Summer24 MiniAODv6 MC)
+keep L1_AXO_Loose
+keep L1_AXO_Nominal
+keep L1_AXO_Tight
+keep L1_AXO_VLoose
+keep L1_AXO_VTight
+keep L1_CICADA_Loose
+keep L1_CICADA_Medium
+keep L1_CICADA_Tight
+keep L1_CICADA_VLoose
+keep L1_CICADA_VTight
+keep L1_DoubleEG11_er1p2_dR_Max0p6
+keep L1_DoubleEG_LooseIso16_LooseIso12_er1p5
+keep L1_DoubleEG_LooseIso18_LooseIso12_er1p5
+keep L1_DoubleEG_LooseIso20_LooseIso12_er1p5
+keep L1_DoubleEG_LooseIso22_LooseIso12_er1p5
 keep L1_DoubleJet30er2p5_Mass_Min250_dEta_Max1p5
+keep L1_DoubleJet30er2p5_Mass_Min300_dEta_Max1p5
+keep L1_DoubleJet30er2p5_Mass_Min330_dEta_Max1p5
+keep L1_DoubleMu0_Upt15_Upt7
+keep L1_DoubleMu0_Upt6_IP_Min1_Upt4
+keep L1_DoubleMu0_Upt6_SQ_er2p0
+keep L1_DoubleMu0_Upt7_SQ_er2p0
+keep L1_DoubleMu0_Upt8_SQ_er2p0
+keep L1_DoubleMu0er1p4_OQ_OS_dEta_Max1p6
+keep L1_DoubleMu0er1p4_SQ_OS_dEta_Max1p2
+keep L1_DoubleMu0er1p4_SQ_OS_dR_Max1p4
+keep L1_DoubleMu0er1p5_SQ_OS_dEta_Max1p2
+keep L1_DoubleMu0er1p5_SQ_OS_dR_Max1p4
+keep L1_DoubleMu0er2p0_SQ_OS_dEta_Max1p5
+keep L1_DoubleMu0er2p0_SQ_OS_dEta_Max1p6
+keep L1_DoubleMu0er2p0_SQ_dEta_Max1p5
+keep L1_DoubleMu0er2p0_SQ_dEta_Max1p6
+keep L1_DoubleMu3er2p0_SQ_OS_dR_Max1p6
+keep L1_DoubleMu4_SQ_OS_dR_Max1p2
+keep L1_DoubleMu4er2p0_SQ_OS_dR_Max1p6
+keep L1_DoubleMu4p5_SQ_OS_dR_Max1p2
+keep L1_DoubleMu4p5er2p0_SQ_OS_Mass_7to18
+keep L1_DoubleMu4p5er2p0_SQ_OS_Mass_Min7
+keep L1_DoubleMu5_SQ_OS_dR_Max1p6
+keep L1_DoubleMu8_SQ
+keep L1_DoubleMu_12_5
+keep L1_DoubleMu_15_7
 keep L1_ETT2000
-keep L1_SingleMu11_SQ14_BMTF
+keep L1_HTT200er
+keep L1_HTT255er
+keep L1_HTT280er
+keep L1_HTT320er
+keep L1_HTT360er
+keep L1_HTT400er
+keep L1_HTT450er
+keep L1_SingleJet180
+keep L1_SingleJet200
 keep L1_SingleMu10_SQ14_BMTF
-keep L1_SingleMu9_SQ14_BMTF
-keep L1_SingleMu8_SQ14_BMTF
-keep L1_SingleMu7_SQ14_BMTF
-keep L1_SingleMu6_SQ14_BMTF
+keep L1_SingleMu11_SQ14_BMTF
 keep L1_SingleMu5_SQ14_BMTF
+keep L1_SingleMu6_SQ14_BMTF
+keep L1_SingleMu7_SQ14_BMTF
+keep L1_SingleMu8_SQ14_BMTF
+keep L1_SingleMu9_SQ14_BMTF
 
 # Rho
 keep ScoutingRho_fixedGridRhoFastjetAll
@@ -87,12 +136,12 @@ keep ScoutingFatPFJet15Recluster_neHEF
 keep ScoutingFatPFJet15Recluster_nNh
 keep ScoutingFatPFJet15Recluster_chEmEF
 keep ScoutingFatPFJet15Recluster_chHEF
-keep ScoutingFatPFJet15Recluster_genJetAK8Idx
+keep ScoutingFatPFJet15Recluster_genJetAK15Idx
 keep ScoutingFatPFJet15Recluster_hfEmEF
 keep ScoutingFatPFJet15Recluster_hfHEF
 
 drop ScoutingMuonNoVtx*
-drop ScoutingPhoton*
+keep ScoutingPhoton*
 
 keep ScoutingFatPFJet_nConstituents
 keep ScoutingFatPFJet_nCh
@@ -165,40 +214,13 @@ keep ScoutingPFJet_photonEnergy
 keep ScoutingPFJet_photonMultiplicity
 
 # Electrons
-drop ScoutingElectron_*
-keep ScoutingElectron_pt
-keep ScoutingElectron_eta
-keep ScoutingElectron_phi
-keep ScoutingElectron_sigmaIetaIeta
-keep ScoutingElectron_dEtaIn
-keep ScoutingElectron_dPhiIn
-keep ScoutingElectron_ooEMOop
-keep ScoutingElectron_hOverE
-keep ScoutingElectron_trackIso
-keep ScoutingElectron_ecalIso
-keep ScoutingElectron_hcalIso
+keep ScoutingElectron_*
 
-
-# Muons
-drop ScoutingMuonVtx*
-keep ScoutingMuonVtx_pt
-keep ScoutingMuonVtx_eta
-keep ScoutingMuonVtx_phi
-keep ScoutingMuonVtx_normchi2
-keep ScoutingMuonVtx_nValidRecoMuonHits
-keep ScoutingMuonVtx_nRecoMuonMatchedStations
-keep ScoutingMuonVtx_nTrackerLayersWithMeasurement
-keep ScoutingMuonVtx_nValidPixelHits
-keep ScoutingMuonVtx_trackIso
-keep ScoutingMuonVtx_trk_vx
-keep ScoutingMuonVtx_trk_vy
-keep ScoutingMuonVtx_trk_vz
+# Muons (with vertex, incl. displaced vertices)
+keep ScoutingMuonVtx*
 
 # Primary vertices
-drop ScoutingPrimaryVertex_*
-keep ScoutingPrimaryVertex_x
-keep ScoutingPrimaryVertex_y
-keep ScoutingPrimaryVertex_z
+keep ScoutingPrimaryVertex_*
 
 # MC weights
 keep genWeight
