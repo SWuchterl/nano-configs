@@ -36,7 +36,8 @@ cmsDriver.py data_2018UL --data --eventcontent NANOAOD --datatier NANOAOD --file
 
 # # MC, 2024 (used for all years with v15)
 # cmsDriver.py TESTORIG --mc --era Run3_2024 --step NANO --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1
-cmsDriver.py mc_2024 --mc --era Run3_2024 --step NANO:@PHYS+@Scout --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1 --nThreads 2
+# scouting-only slim NANO (no offline objects), see customiseScoutingNanoSlimMC
+cmsDriver.py mc_2024 --mc --era Run3_2024 --step NANO:@Scout --customise PhysicsTools/NanoAOD/custom_run3scouting_cff.customiseScoutingNanoSlimMC --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1 --nThreads 2
 # --customise_commands=process.load('PhysicsTools.NanoAOD.custom_run3scouting_cff')\n process.nanoScouting_step = cms.Path(process.nanoSequence)\n process.schedule.extend([process.nanoScouting_step])
 
 # # Data, 2022+2022EE
@@ -61,15 +62,17 @@ cmsDriver.py data_2025 --data --era Run3_2025 --step NANO --conditions 150X_data
 # append the following two lines to all configs
 # from TopQuarkAnalysis.BFragmentationAnalyzer.customizeAddAll import customizeAddWeights
 # customizeAddWeights(process, addClassicBFragAndDecay=True, addMLBfrag=True, addMLHdamp=True, addMLNNLO=True)
+# NOTE: each "sed /a" inserts directly after the marker, so the last sed ends up first in the config
 for cfg in $(ls mc_*.py); do
+    if [[ ${cfg} == *2024* ]]; then
+        echo "--- Scheduling the TOP weight tasks in the scouting-only config ${cfg}"
+        sed -i -e '/# Customisation from command line/a process.scoutingSlimGenTask.add(process.TOPBFragTask, process.TOPCFragTask, process.TOPMLTask)\n' ${cfg}
+    fi
     echo "--- Adding B fragmentation and TOP ML weight customizations to ${cfg}"
     sed -i -e '/# Customisation from command line/a from TopQuarkAnalysis.BFragmentationAnalyzer.customizeAddAll import customizeAddWeights\ncustomizeAddWeights(process, addClassicBFragAndDecay=True, addClassicCFragAndDecay=True, addMLBfrag=True, addMLHdamp=True, addMLNNLO=True)\n' ${cfg}
-    echo "--- Adding AK15 jets to ${cfg}"
-    sed -i -e '/# Customisation from command line/a from NanoTuples.NanoTuples.nanoTuples_cff import nanoTuples_withAK15\nnanoTuples_withAK15(process)\n' ${cfg}
-    # if 202 in cfg; then
-    if [[ ${cfg} == *2024* ]]; then
-        echo "--- Adding scouting info to ${cfg}"
-        sed -i -e '/# Customisation from command line/a process.load("PhysicsTools.NanoAOD.custom_run3scouting_cff")\nprocess.nanoScouting_step = cms.Path(process.nanoSequence)\nprocess.schedule.extend([process.nanoScouting_step])\n' ${cfg}
+    if [[ ${cfg} != *2024* ]]; then
+        echo "--- Adding AK15 jets to ${cfg}"
+        sed -i -e '/# Customisation from command line/a from NanoTuples.NanoTuples.nanoTuples_cff import nanoTuples_withAK15\nnanoTuples_withAK15(process)\n' ${cfg}
     fi
 done
 
