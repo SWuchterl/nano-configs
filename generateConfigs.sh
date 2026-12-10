@@ -37,7 +37,9 @@ cmsDriver.py data_2018UL --data --eventcontent NANOAOD --datatier NANOAOD --file
 # # MC, 2024 (used for all years with v15)
 # cmsDriver.py TESTORIG --mc --era Run3_2024 --step NANO --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1
 # scouting-only slim NANO (no offline objects), see customiseScoutingNanoSlimMC
-cmsDriver.py mc_2024 --mc --era Run3_2024 --step NANO:@Scout --customise PhysicsTools/NanoAOD/custom_run3scouting_cff.customiseScoutingNanoSlimMC --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1 --nThreads 2
+cmsDriver.py mc_2024 --mc --era Run3_2024 --step NANO:@Scout --customise PhysicsTools/NanoAOD/custom_run3scouting_cff.customiseScoutingNanoSlimMC --conditions 150X_mcRun3_2024_realistic_v2 --datatier NANOAODSIM --eventcontent NANOAODSIM --fileout file:nano.root --filein file:inMINIAOD.root --no_exec -n -1 --nThreads 2 --customise_commands "process.NANOAODSIMoutput.compressionAlgorithm = 'LZ4'\nprocess.NANOAODSIMoutput.compressionLevel = 4\nprocess.NANOAODSIMoutput.autoFlush = cms.untracked.int32(-20000000)"
+# LZ4 only for the temporary cmsRun output: nano_postproc.py writes the final file with LZMA:9.
+# autoFlush x2 (LZ4 output is ~2x larger than LZMA) keeps the LZMA basket sizes, which nano_postproc.py copies
 # --customise_commands=process.load('PhysicsTools.NanoAOD.custom_run3scouting_cff')\n process.nanoScouting_step = cms.Path(process.nanoSequence)\n process.schedule.extend([process.nanoScouting_step])
 
 # # Data, 2022+2022EE
@@ -67,6 +69,8 @@ for cfg in $(ls mc_*.py); do
     if [[ ${cfg} == *2024* ]]; then
         echo "--- Scheduling the TOP weight tasks in the scouting-only config ${cfg}"
         sed -i -e '/# Customisation from command line/a process.scoutingSlimGenTask.add(process.TOPBFragTask, process.TOPCFragTask, process.TOPMLTask)\n' ${cfg}
+        # cmsDriver sets False for NANO (reads all input products at once); the slim config reads few products, so True is faster
+        sed -i -e 's/delayReadingEventProducts = cms.untracked.bool(False)/delayReadingEventProducts = cms.untracked.bool(True)/' ${cfg}
     fi
     echo "--- Adding B fragmentation and TOP ML weight customizations to ${cfg}"
     sed -i -e '/# Customisation from command line/a from TopQuarkAnalysis.BFragmentationAnalyzer.customizeAddAll import customizeAddWeights\ncustomizeAddWeights(process, addClassicBFragAndDecay=True, addClassicCFragAndDecay=True, addMLBfrag=True, addMLHdamp=True, addMLNNLO=True)\n' ${cfg}
