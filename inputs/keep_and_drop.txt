@@ -186,6 +186,7 @@ keep CorrT1METJet_phi
 keep CorrT1METJet_rawPt
 keep DeepMET*
 keep DST*
+keep DST_*
 keep Electron_charge
 keep Electron_convVeto
 keep Electron_deltaEtaSC
@@ -355,9 +356,6 @@ keep HLT_*PNet*
 keep HLT_DiMu9_Ele9_CaloIdL_TrackIdL_DZ
 keep HLT_Diphoton30_22_*
 keep HLT_DoubleEle25_CaloIdL_MW
-keep HLT_DST_*
-keep HLT_DST_PFScouting_JetHT
-keep HLT_DST_PFScouting_SingleMuon
 keep HLT_Ele8_CaloIdL_TrackIdL_IsoVL_PFJet30
 keep HLT_Ele12_CaloIdL_TrackIdL_IsoVL_PFJet30
 keep HLT_Ele15_IsoVVVL_PFHT450

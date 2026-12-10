@@ -4,9 +4,7 @@ keep luminosityBlock
 keep event
 
 # Triggers
-keep HLT_DST_PFScouting_JetHT
-keep HLT_DST_PFScouting_SingleMuon
-keep HLT_DST_*
+keep DST_*
 
 # L1 seeds of all DST scouting paths (HLT menu of RunIII2024Summer24 MiniAODv6 MC)
 keep L1_AXO_Loose
